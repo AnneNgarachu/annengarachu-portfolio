@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anne Wanjiru Ngarachu - Climate Tech - Leveraging AI to build digital infrastructure for climate action">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Anne Wanjiru Ngarachu | Climate Tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --forest: #1a4d2e;
+            --sage: #97bc62;
+            --earth: #8B7355;
+            --sky: #E8F3F1;
+            --charcoal: #2d3436;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            line-height: 1.7;
+            color: var(--charcoal);
+            background: linear-gradient(135deg, #ffffff 0%, var(--sky) 100%);
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(151, 188, 98, 0.2);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--forest);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--charcoal);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--sage);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--forest) 0%, var(--sage) 100%);
+            color: white !important;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 77, 46, 0.3);
+        }
+
+        .nav-cta::after { display: none; }
+
+        .hero {
+            padding: 10rem 2rem 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 60%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(151, 188, 98, 0.15) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-30px, 30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .eyebrow {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--earth);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            color: var(--forest);
+            margin-bottom: 1.5rem;
+        }
+
+        .tagline {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--earth);
+            margin-bottom: 2rem;
+            max-width: 900px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(151, 188, 98, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(26, 77, 46, 0.15);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 3rem;
+            color: var(--forest);
+            display: block;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--earth);
+            font-weight: 500;
+        }
+
+        section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--forest);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--earth);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .projects-grid { display: grid; gap: 3rem; }
+
+        .project-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(151, 188, 98, 0.2);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(26, 77, 46, 0.15);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, var(--forest) 0%, var(--sage) 100%);
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 40%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(15deg);
+        }
+
+        .project-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: white;
+        }
+
+        .status-badge {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .project-description {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-content { padding: 2.5rem; }
+
+        .screenshot-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .screenshot-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .screenshot-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .screenshot-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 1rem;
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .screenshot-item:hover .screenshot-caption { opacity: 1; }
+
+        .project-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .meta-item h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--earth);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .meta-item ul { list-style: none; padding: 0; }
+
+        .meta-item li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--charcoal);
+            font-size: 0.95rem;
+        }
+
+        .meta-item li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--sage);
+            font-weight: bold;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(151, 188, 98, 0.2);
+        }
+
+        .tech-tag {
+            background: linear-gradient(135deg, var(--forest) 0%, #0e3d1f 100%);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--forest) 0%, var(--sage) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(26, 77, 46, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 77, 46, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--forest);
+            color: var(--forest);
+        }
+
+        .btn-secondary:hover {
+            background: var(--forest);
+            color: white;
+        }
+
+        .education-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, var(--sky) 100%);
+            border-radius: 20px;
+            padding: 4rem 3rem;
+            margin: 5rem 2rem;
+        }
+
+        .education-grid {
+            display: grid;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        @media (max-width: 900px) {
+            .experience-grid { grid-template-columns: 1fr; }
+        }
+
+        .education-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--sage);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .education-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .education-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--forest);
+            margin-bottom: 0.5rem;
+        }
+
+        .education-meta {
+            color: var(--earth);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .education-card p {
+            color: var(--charcoal);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .paper-link {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.7rem 1.5rem;
+            background: var(--forest);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .paper-link:hover {
+            background: var(--sage);
+            transform: translateY(-2px);
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, var(--forest) 0%, #0e3d1f 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 5rem 3rem;
+            position: relative;
+            overflow: hidden;
+            margin: 5rem 2rem;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 50%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(151, 188, 98, 0.2) 0%, transparent 70%);
+            animation: float 15s ease-in-out infinite alternate;
+        }
+
+        .contact-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .contact-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--sage);
+        }
+
+        .contact-card a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.05rem;
+        }
+
+        .contact-card a:hover { color: var(--sage); }
+
+        footer {
+            background: var(--charcoal);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 2rem;
+            margin-top: 5rem;
+        }
+
+        footer p { opacity: 0.8; font-size: 0.95rem; }
+
+        @media (max-width: 768px) {
+            .nav-links { gap: 1rem; font-size: 0.85rem; }
+            .nav-cta { padding: 0.5rem 1rem; font-size: 0.85rem; }
+            .hero { padding: 8rem 1.5rem 4rem; }
+            section { padding: 3rem 1.5rem; }
+            .project-content { padding: 1.5rem; }
+            .contact-section, .education-section { padding: 3rem 1.5rem; margin: 3rem 1rem; }
+            .screenshot-gallery { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Anne Wanjiru Ngarachu</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact" class="nav-cta">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <p class="eyebrow">Strategist · Builder · Communicator</p>
+            <h1>Building Digital Infrastructure That Gets Adopted</h1>
+            <p class="tagline">I build digital infrastructure and lead the strategy and communications that get it adopted. Over a decade in marketing and communications, hands-on full-stack development, and formal sustainability credentials, applied across finance, institutions, and the public sector.</p>
+            
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="education-section" id="experience">
+        <div class="section-header">
+            <h2 class="section-title" style="color: var(--forest);">Experience</h2>
+            <p class="section-subtitle">Over a decade in marketing and communications, applied alongside hands-on technical delivery and formal sustainability credentials.</p>
+        </div>
+        <div class="experience-grid">
+            <div class="education-card">
+                <h3>Marketing &amp; Communications</h3>
+                <p class="education-meta">Technology &amp; data companies | Over a decade</p>
+                <p>Over ten years leading marketing and communications at technology and data companies. Content strategy, SEO, email marketing, brand and campaign work, stakeholder and program communications, and the day-to-day craft of getting an audience to understand, trust, and act on a complex product.</p>
+                <p>This shapes how I build: platforms designed for adoption from the start, and the stakeholder engagement, training, and change work that helps a delivered system get used.</p>
+            </div>
+            <div class="education-card">
+                <h3>Sustainability &amp; Climate</h3>
+                <p class="education-meta">Formal credentials · applied platform work</p>
+                <p>MSc Green Economy (Distinction) and BSc Conservation Biology, applied through operational platforms in carbon management, climate finance, and environmental monitoring. Policy and governance work spanning climate finance access, sovereign debt, and evidence-based adaptation, including a published policy paper and engagement through the COP30 Simulation Programme.</p>
+                <p>Domain fluency to work credibly in climate, sustainability, and development contexts.</p>
+            </div>
+            <div class="education-card">
+                <h3>Digital Platform Development</h3>
+                <p class="education-meta">Independent · full-stack delivery</p>
+                <p>Production-grade platforms across finance, public-interest, and sustainability contexts: backend APIs, modern frontends, database design, third-party data integration, authentication, and AI-enabled features, deployed and maintained in live environments. The Borrower's Forum is open-source under MIT licence and publicly verifiable. See the work below.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header">
+            <h2 class="section-title">Selected Projects</h2>
+            <p class="section-subtitle">From policy research to operational platforms, across finance, public-interest, and sustainability work, demonstrating delivery that transfers across sectors</p>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Borrower's Forum -->
+            <article class="project-card">
+                <div class="project-header">
+                    <div class="project-title-row">
+                        <h3 class="project-title">Borrower's Forum Platform</h3>
+                        <span class="status-badge">Live</span>
+                    </div>
+                    <p class="project-description">An open-source sovereign-debt intelligence platform, live at borrowersforum.org. It operationalizes a concept developed in the Debt Alliance and Climate Finance Lab, part of the <a href="https://www.bue.edu.eg/cop30-Simulation" target="_blank" rel="noopener">COP30 Simulation Program</a> at the British University of Egypt, addressing the long-standing coordination gap between creditors and debtor nations. Selected for the ITU AI for Good Innovate for Impact 2026 Report (AI and Finance).</p>
+                </div>
+                <div class="project-content">
+                    <div class="screenshot-gallery">
+                        <div class="screenshot-item">
+                            <img src="intelligent-database.webp" alt="Precedent Intelligence Database">
+                            <div class="screenshot-caption">Precedent intelligence database with 23 historical restructuring cases</div>
+                        </div>
+                        <div class="screenshot-item">
+                            <img src="debt-calculator.webp" alt="Debt Justice Impact Calculator Interface">
+                            <div class="screenshot-caption">Debt Justice Impact Calculator - Visualizing opportunity costs</div>
+                        </div>
+                        <div class="screenshot-item">
+                            <img src="debt-calculator-results.webp" alt="Calculator Results showing impact equivalents">
+                            <div class="screenshot-caption">Converting debt service into development equivalents</div>
+                        </div>
+                    </div>
+
+                    <div class="project-meta">
+                        <div class="meta-item">
+                            <h4>Key Features</h4>
+                            <ul>
+                                <li>AI strategy tools: debt-strategy briefs and advisory chat (Claude API)</li>
+                                <li>Debt impact calculator: converts debt service into development equivalents</li>
+                                <li>Precedents database: 23 historical restructuring cases (2017 to 2023) with weighted similarity matching</li>
+                                <li>Live World Bank data for 190+ countries</li>
+                                <li>Secure REST API: key authentication, rate limiting, full OpenAPI docs</li>
+                            </ul>
+                        </div>
+                        <div class="meta-item">
+                            <h4>Impact</h4>
+                            <ul>
+                                <li>Bridge coordination gap between creditors and debtors</li>
+                                <li>Shared analytical tools and knowledge for debtor nations</li>
+                                <li>Enable data-driven debt negotiation</li>
+                                <li>Strengthen collective bargaining position for borrowing nations</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Next.js</span>
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">FastAPI</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Supabase</span>
+                        <span class="tech-tag">World Bank API</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://borrowersforum.org" class="btn btn-primary" target="_blank" rel="noopener">Visit Platform</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- SAGE Carbon -->
+            <article class="project-card">
+                <div class="project-header">
+                    <div class="project-title-row">
+                        <h3 class="project-title">SAGE Carbon</h3>
+                        <span class="status-badge">Pilot</span>
+                    </div>
+                    <p class="project-description">AI-driven sustainability intelligence product for institutional carbon management, piloted at Bournemouth University (Talbot House campus). A product I build through SAGE Platform, Inc.</p>
+                </div>
+                <div class="project-content">
+                    <div class="screenshot-gallery">
+                        <div class="screenshot-item">
+                            <img src="sage-dashboard.webp" alt="SAGE Platform Dashboard">
+                            <div class="screenshot-caption">Real-time sustainability monitoring dashboard</div>
+                        </div>
+                        <div class="screenshot-item">
+                            <img src="srs-score.webp" alt="Sustainability Responsiveness Score display">
+                            <div class="screenshot-caption">Novel SRS framework - industry-first capability measurement</div>
+                        </div>
+                    </div>
+
+                    <div class="project-meta">
+                        <div class="meta-item">
+                            <h4>Capabilities</h4>
+                            <ul>
+                                <li>Multi-utility tracking (electricity, gas, water)</li>
+                                <li>Automated sustainability-reporting workflows</li>
+                                <li>Real-time anomaly detection</li>
+                            </ul>
+                        </div>
+                        <div class="meta-item">
+                            <h4>Innovation</h4>
+                            <ul>
+                                <li>Novel SRS methodology (industry-first)</li>
+                                <li>Multi-utility integration (electricity, gas, water)</li>
+                                <li>Automated CSRD compliance</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Next.js 14</span>
+                        <span class="tech-tag">React 18</span>
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">Supabase</span>
+                        <span class="tech-tag">Python ETL</span>
+                        <span class="tech-tag">ARIMA/SARIMAX</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://carbon.sage-platform.com/" class="btn btn-primary" target="_blank" rel="noopener">Visit Website</a>
+                        <a href="https://www.youtube.com/watch?v=VriiLkKe5bo" class="btn btn-secondary" target="_blank" rel="noopener">🎥 Watch Demo</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Forest Alert Kenya -->
+            <article class="project-card">
+                <div class="project-header">
+                    <div class="project-title-row">
+                        <h3 class="project-title">Forest Alert Kenya</h3>
+                        <span class="status-badge">Prototype</span>
+                    </div>
+                    <p class="project-description">A forest-monitoring prototype built with real PyEO satellite data from the University of Leicester. It demonstrates geospatial data integration and near-real-time environmental monitoring, the detection side of the same forest-alert work as the PyEO Config Generator below.</p>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <div class="meta-item">
+                            <h4>What It Does</h4>
+                            <ul>
+                                <li>Integrates PyEO satellite imagery for forest-change detection</li>
+                                <li>Surfaces forest-loss alerts over a monitored region</li>
+                                <li>Demonstrates geospatial pipeline and mapping</li>
+                            </ul>
+                        </div>
+                        <div class="meta-item">
+                            <h4>Demonstrates</h4>
+                            <ul>
+                                <li>Earth-observation data integration</li>
+                                <li>Environmental monitoring at regional scale</li>
+                                <li>Applied geospatial development</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://forest-alert-kenya.vercel.app" class="btn btn-primary" target="_blank" rel="noopener">Visit Prototype</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PyEO Config Generator -->
+            <article class="project-card">
+                <div class="project-header">
+                    <div class="project-title-row">
+                        <h3 class="project-title">PyEO Config Generator</h3>
+                        <span class="status-badge">Live</span>
+                    </div>
+                    <p class="project-description">A configuration tool I built for the University of Leicester's PyEO Forest Alert System. It generates the setup files that drive satellite-based forest-loss detection, turning a manual, error-prone config process into a guided interface.</p>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <div class="meta-item">
+                            <h4>What It Does</h4>
+                            <ul>
+                                <li>Generates PyEO .ini configuration files through a guided UI</li>
+                                <li>Coordinate systems, baseline and monitoring periods, cloud-cover thresholds</li>
+                                <li>Change-detection class mapping (what to monitor, what to alert on)</li>
+                                <li>Copernicus and SciHub data source selection</li>
+                            </ul>
+                        </div>
+                        <div class="meta-item">
+                            <h4>Demonstrates</h4>
+                            <ul>
+                                <li>Earth-observation domain tooling</li>
+                                <li>Geospatial workflow design (EPSG, satellite imagery pipelines)</li>
+                                <li>Turning a technical research process into an accessible interface</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://pyeo-config-ui.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener">Visit Tool</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Green Safari Guide -->
+            <article class="project-card">
+                <div class="project-header">
+                    <div class="project-title-row">
+                        <h3 class="project-title">Green Safari Guide</h3>
+                        <span class="status-badge">Live</span>
+                    </div>
+                    <p class="project-description">Platform promoting sustainable African travel, eco-tourism, and conservation efforts while dispelling misconceptions about the African continent.</p>
+                </div>
+                <div class="project-content">
+                    <div class="screenshot-gallery">
+                        <div class="screenshot-item">
+                            <img src="green-safari-guide.png" alt="Green Safari Guide homepage">
+                            <div class="screenshot-caption">Sustainable tourism platform showcasing African biodiversity</div>
+                        </div>
+                    </div>
+
+                    <div class="project-meta">
+                        <div class="meta-item">
+                            <h4>Platform Focus</h4>
+                            <ul>
+                                <li>Showcases biodiversity and cultural heritage</li>
+                                <li>Eco-friendly travel options and education</li>
+                                <li>Supports conservation efforts</li>
+                                <li>Boost regional economies and empower communities through revenue sharing</li>
+                            </ul>
+                        </div>
+                        <div class="meta-item">
+                            <h4>Future Vision</h4>
+                            <ul>
+                                <li>Interactive games for conservation education</li>
+                                <li>Virtual tours of African ecosystems</li>
+                                <li>Spatial language models for immersive learning</li>
+                                <li>Community-driven content platform</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://greensafariguide.com" class="btn btn-primary" target="_blank" rel="noopener">Visit Website</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="project-header">
+                    <div class="project-title-row">
+                        <h3 class="project-title">AI Applications Portfolio</h3>
+                        <span class="status-badge">Live</span>
+                    </div>
+                    <p class="project-description">A portfolio of AI tools exploring technology's potential for sustainable development, climate action, and African cultural preservation.</p>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <div class="meta-item">
+                            <h4>Climate Applications</h4>
+                            <ul>
+                                <li>Climate Policy Guide</li>
+                                <li>Green-AI Whiz</li>
+                                <li>Carbon Factory Footprint</li>
+                                <li>Green Safari Guide GPT</li>
+                            </ul>
+                        </div>
+                        <div class="meta-item">
+                            <h4>Cultural Preservation</h4>
+                            <ul>
+                                <li>Jambo Kenya</li>
+                                <li>African Indigenous Tribes</li>
+                                <li>Swahili Explorer</li>
+                                <li>AfriKnowBot</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">GPT-4</span>
+                        <span class="tech-tag">AI Development</span>
+                        <span class="tech-tag">Rapid Prototyping</span>
+                        <span class="tech-tag">User Testing</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="education-section" id="education">
+        <div class="section-header">
+            <h2 class="section-title" style="color: var(--forest);">Education & Research</h2>
+            <p class="section-subtitle">Academic foundation in climate policy, sustainability science, and operational platform development</p>
+        </div>
+
+        <div class="education-grid">
+            <!-- COP30 -->
+            <div class="education-card">
+                <h3>COP30 Simulation Program</h3>
+                <p class="education-meta">British University of Egypt | August - November 2025</p>
+                <p>Selected for competitive cohort program exploring climate policy solutions across adaptation, mitigation, climate finance, loss and damage, and related challenges.</p>
+                <p>Developed multiple proposals addressing climate coordination challenges collaboratively with cohort. From these discussions, I conceptualized digital infrastructure to operationalize the Borrower's Forum concept.</p>
+                <p>Published policy paper: <strong>"Enhancing Kenya's Climate Adaptation Governance: A Policy Framework for Evidence-Based Climate Finance Access"</strong></p>
+                <p>Presented our research and proposals with cohort at COP30 Conference, Brazil (November 2025).</p>
+                <a href="https://buescholar.bue.edu.eg/cgi/viewcontent.cgi?article=1046&context=cop30" class="paper-link" target="_blank" rel="noopener">Read Published Paper →</a>
+            </div>
+
+            <!-- MSc -->
+            <div class="education-card">
+                <h3>Master of Science in Green Economy | Distinction</h3>
+                <p class="education-meta">Bournemouth University, UK | September 2023 - November 2025</p>
+                <p>Comprehensive program covering six core units: Climate Change and Carbon Management, Frontiers of Sustainability Science, Sustainable Development in Practice, Natural Capital and Nature Markets, Environmental Policy and Social Justice, and Sustainability and Renewable Energy Transitions.</p>
+                <p>Applied coursework through developing SAGE Carbon, an AI-driven sustainability intelligence system, deployed as an operational pilot at Talbot House campus.</p>
+                <p>Thesis: <strong>"Transforming Sustainability Practices in Higher Education through AI-Driven Applications: A Case Study from Bournemouth University"</strong></p>
+                <a href="anne-ngarachu-msc-thesis.pdf" class="paper-link" target="_blank" rel="noopener">Download Thesis →</a>
+            </div>
+
+            <!-- BSc -->
+            <div class="education-card">
+                <h3>Bachelor of Science in Conservation Biology</h3>
+                <p class="education-meta">Kenyatta University, Kenya | 2013 - 2017</p>
+                <p>Program covering ecology and biodiversity, wildlife conservation and management, environmental impact assessment, and ecosystem management.</p>
+                <p>Undergraduate Research Project: <strong>"Assessing the Role of Eco-Tourism on Community Based Conservation at Lake Naivasha, Kenya"</strong> - early exploration of sustainable tourism's impact on local conservation efforts.</p>
+                <p>This sparked a lasting interest in eco-tourism that later inspired the Green Safari Guide platform.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-content">
+            <h2 class="section-title" style="color: white;">Let's Connect</h2>
+            <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.9);">Open to consulting, technical partnerships, and research collaboration</p>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>Email</h3>
+                    <a href="mailto:wanjiruanne95@gmail.com">Get in touch →</a>
+                </div>
+                <div class="contact-card">
+                    <h3>LinkedIn</h3>
+                    <a href="https://www.linkedin.com/in/anne-wanjiru-ngarachu/" target="_blank" rel="noopener">Connect on LinkedIn →</a>
+                </div>
+                <div class="contact-card">
+                    <h3>GitHub</h3>
+                    <a href="https://github.com/AnneNgarachu/" target="_blank" rel="noopener">View GitHub →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Anne Wanjiru Ngarachu. Built with purpose.</p>
+    </footer>
+</body>
+</html>
