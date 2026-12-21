@@ -315,6 +315,11 @@
             margin: 2rem 0;
         }
 
+        .earth-observation-gallery { align-items: start; }
+        .earth-observation-gallery[hidden],
+        .earth-observation-gallery .screenshot-item[hidden] { display: none !important; }
+        .earth-observation-gallery .screenshot-item a { display: block; }
+
         .screenshot-item {
             position: relative;
             border-radius: 8px;
@@ -680,7 +685,7 @@
                     <div class="screenshot-gallery">
                         <div class="screenshot-item">
                             <img src="intelligent-database.webp" alt="Precedent Intelligence Database">
-                            <div class="screenshot-caption">Precedent intelligence database with 23 historical restructuring cases</div>
+                            <div class="screenshot-caption">Precedent intelligence database (interface screenshot)</div>
                         </div>
                         <div class="screenshot-item">
                             <img src="debt-calculator.webp" alt="Debt Justice Impact Calculator Interface">
@@ -724,6 +729,7 @@
                     </div>
                     <div class="project-links">
                         <a href="https://borrowersforum.org" class="btn btn-primary" target="_blank" rel="noopener">Visit Platform</a>
+                        <a href="https://github.com/AnneNgarachu/Borrowers-Forum" class="btn btn-secondary" target="_blank" rel="noopener">View Source Code</a>
                     </div>
                 </div>
             </article>
@@ -733,9 +739,9 @@
                 <div class="project-header">
                     <div class="project-title-row">
                         <h3 class="project-title">SAGE Carbon</h3>
-                        <span class="status-badge">Pilot</span>
+                        <span class="status-badge">Completed Pilot</span>
                     </div>
-                    <p class="project-description">AI-driven sustainability intelligence product for institutional carbon management, piloted at Bournemouth University (Talbot House campus). A product I build through SAGE Platform, Inc.</p>
+                    <p class="project-description">An AI-enabled sustainability management prototype I developed during my MSc research and piloted at Bournemouth University (Talbot House campus). It explored how integrated operational data could support decisions about energy, water and carbon.</p>
                 </div>
                 <div class="project-content">
                     <div class="screenshot-gallery">
@@ -745,7 +751,7 @@
                         </div>
                         <div class="screenshot-item">
                             <img src="srs-score.webp" alt="Sustainability Responsiveness Score display">
-                            <div class="screenshot-caption">Novel SRS framework - industry-first capability measurement</div>
+                            <div class="screenshot-caption">Sustainability Responsiveness Score (SRS) framework</div>
                         </div>
                     </div>
 
@@ -761,9 +767,9 @@
                         <div class="meta-item">
                             <h4>Innovation</h4>
                             <ul>
-                                <li>Novel SRS methodology (industry-first)</li>
+                                <li>Sustainability Responsiveness Score methodology developed during MSc research</li>
                                 <li>Multi-utility integration (electricity, gas, water)</li>
-                                <li>Automated CSRD compliance</li>
+                                <li>Automated reporting workflows for sustainability disclosures</li>
                             </ul>
                         </div>
                     </div>
@@ -789,16 +795,31 @@
                         <h3 class="project-title">Forest Alert Kenya</h3>
                         <span class="status-badge">Prototype</span>
                     </div>
-                    <p class="project-description">A forest-monitoring prototype built with real PyEO satellite data from the University of Leicester. It demonstrates geospatial data integration and near-real-time environmental monitoring, the detection side of the same forest-alert work as the PyEO Config Generator below.</p>
+                    <p class="project-description">A forest-monitoring prototype for mapping and filtering historical forest-change alert records. It demonstrates how satellite-derived alerts can be presented for environmental monitoring; it is not a live detection feed.</p>
                 </div>
                 <div class="project-content">
+                    <div class="screenshot-gallery earth-observation-gallery" hidden>
+                        <div class="screenshot-item" hidden>
+                            <a href="forest-alert-dashboard.webp" target="_blank" rel="noopener" aria-label="Open full-size Forest Alert Kenya dashboard screenshot">
+                                <img src="forest-alert-dashboard.webp" alt="Forest Alert Kenya dashboard" onload="this.closest('.screenshot-item').hidden = false; this.closest('.screenshot-gallery').hidden = false;">
+                            </a>
+                            <div class="screenshot-caption">Forest monitoring and alert mapping</div>
+                        </div>
+                        <div class="screenshot-item" hidden>
+                            <a href="forest-alert-detail.webp" target="_blank" rel="noopener" aria-label="Open full-size Forest Alert Kenya alert details screenshot">
+                                <img src="forest-alert-detail.webp" alt="Forest Alert Kenya alert details" onload="this.closest('.screenshot-item').hidden = false; this.closest('.screenshot-gallery').hidden = false;">
+                            </a>
+                            <div class="screenshot-caption">Individual forest change alert</div>
+                        </div>
+                    </div>
+
                     <div class="project-meta">
                         <div class="meta-item">
                             <h4>What It Does</h4>
                             <ul>
-                                <li>Integrates PyEO satellite imagery for forest-change detection</li>
+                                <li>Visualises historical forest-change alert records</li>
                                 <li>Surfaces forest-loss alerts over a monitored region</li>
-                                <li>Demonstrates geospatial pipeline and mapping</li>
+                                <li>Demonstrates geospatial data mapping and filtering</li>
                             </ul>
                         </div>
                         <div class="meta-item">
@@ -812,6 +833,7 @@
                     </div>
                     <div class="project-links">
                         <a href="https://forest-alert-kenya.vercel.app" class="btn btn-primary" target="_blank" rel="noopener">Visit Prototype</a>
+                        <a href="https://github.com/AnneNgarachu/forest-alert-kenya" class="btn btn-secondary" target="_blank" rel="noopener">View Source Code</a>
                     </div>
                 </div>
             </article>
@@ -823,9 +845,24 @@
                         <h3 class="project-title">PyEO Config Generator</h3>
                         <span class="status-badge">Live</span>
                     </div>
-                    <p class="project-description">A configuration tool I built for the University of Leicester's PyEO Forest Alert System. It generates the setup files that drive satellite-based forest-loss detection, turning a manual, error-prone config process into a guided interface.</p>
+                    <p class="project-description">An independent configuration tool I built for use with the University of Leicester's PyEO Forest Alert System. It generates .ini setup files through a guided interface, with live preview, copy and download.</p>
                 </div>
                 <div class="project-content">
+                    <div class="screenshot-gallery earth-observation-gallery">
+                        <div class="screenshot-item">
+                            <a href="pyeo-config-1.webp" target="_blank" rel="noopener" aria-label="Open full-size PyEO project and date configuration screenshot">
+                                <img src="pyeo-config-1.webp" alt="PyEO project and date configuration" loading="lazy">
+                            </a>
+                            <div class="screenshot-caption">Project settings and monitoring periods</div>
+                        </div>
+                        <div class="screenshot-item">
+                            <a href="pyeo-config-2.webp" target="_blank" rel="noopener" aria-label="Open full-size PyEO processing options and change detection classes screenshot">
+                                <img src="pyeo-config-2.webp" alt="PyEO processing options and change detection classes" loading="lazy">
+                            </a>
+                            <div class="screenshot-caption">Processing options and change detection classes</div>
+                        </div>
+                    </div>
+
                     <div class="project-meta">
                         <div class="meta-item">
                             <h4>What It Does</h4>
@@ -847,6 +884,7 @@
                     </div>
                     <div class="project-links">
                         <a href="https://pyeo-config-ui.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener">Visit Tool</a>
+                        <a href="https://github.com/AnneNgarachu/pyeo-config-ui" class="btn btn-secondary" target="_blank" rel="noopener">View Source Code</a>
                     </div>
                 </div>
             </article>
@@ -958,8 +996,8 @@
             <div class="education-card">
                 <h3>Master of Science in Green Economy | Distinction</h3>
                 <p class="education-meta">Bournemouth University, UK | September 2023 - November 2025</p>
-                <p>Comprehensive program covering six core units: Climate Change and Carbon Management, Frontiers of Sustainability Science, Sustainable Development in Practice, Natural Capital and Nature Markets, Environmental Policy and Social Justice, and Sustainability and Renewable Energy Transitions.</p>
-                <p>Applied coursework through developing SAGE Carbon, an AI-driven sustainability intelligence system, deployed as an operational pilot at Talbot House campus.</p>
+                <p>Programme covering six core units: Climate Change and Carbon Management, Frontiers of Sustainability Science, Sustainable Development in Practice, Natural Capital and Nature Markets, Environmental Policy and Social Justice, and Sustainability and Renewable Energy Transitions.</p>
+                <p>Developed SAGE Carbon, an AI-enabled sustainability management prototype, during MSc research and piloted it at Talbot House campus.</p>
                 <p>Thesis: <strong>"Transforming Sustainability Practices in Higher Education through AI-Driven Applications: A Case Study from Bournemouth University"</strong></p>
                 <a href="anne-ngarachu-msc-thesis.pdf" class="paper-link" target="_blank" rel="noopener">Download Thesis →</a>
             </div>
